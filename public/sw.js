@@ -2,7 +2,9 @@ const CACHE_NAME = 'v1';
 const archivos = [
     '/',
     '/index.html',
-    '/sw.js'
+    '/app.js',
+    '/sw.js',
+    '/datos'
 ]
 
 self.addEventListener('install', ev=>{
@@ -14,12 +16,14 @@ self.addEventListener('install', ev=>{
     )
 })
 self.addEventListener('fetch', ev=>{
+    console.log('a cachear: ', ev.request);
     ev.respondWith(
         caches.match(ev.request)
         .then(response=>{
             if(response){
                 return response;
             }
+            console.log('no ai: ', ev.request)
             return fetch(ev.request);
         })
     )

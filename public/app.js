@@ -12,9 +12,10 @@ document.getElementById('btn').addEventListener('click', ()=>{
     fetch('/datos')
     .then(res =>res.json())
     .then(data=>{
-        document.getElementById('resultao').innerHTML = `
+        document.getElementById('resultado').innerHTML = `
         <h1>${data.nombre}</h1>
         <p>${data.carrera}</p>
         `
     });
 });
+
